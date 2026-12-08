@@ -105,29 +105,10 @@ asm-space-invaders/
 
 `invaders.asm` pulls the other two in with `include`, so TASM only ever assembles that one file.
 
-## How it works
-
-One frame, in order: read a key, move the bullets, move the player, move the invaders, clear the screen, draw everything, check for a win or a loss, sleep 5 ms. Then again.
-
-A few details that might surprise you:
-
-- Positions are a single 16-bit value, `DH` = row and `DL` = column. Comparing two positions is one `cmp`, and a position of `0` means the object is destroyed.
-- A bullet is three bytes: a status (`p` yours, `i` theirs, `#` exploding) and a position. The bullet list is just memory that grows from the label `bullets`, so that label must stay the last thing in `invaders.asm`.
-- Bullets move every 29 frames and invaders every 41. Invaders are only tested for hits when they move, so a bullet can sit on top of one for a while before anything happens. I left that as it was in the original.
-- Everything goes through BIOS interrupts: `10h` for the screen, `16h` for the keyboard, `15h` for the delay. There is no direct video memory access.
-
-The code only uses 8086 instructions (assembled with `.8086`), though `int 15h` function `86h` for the delay needs an AT-class BIOS, so a real XT would need a different delay.
-
-## Troubleshooting
-
-- **`Can't locate file: data.asm`**: TASM looks in the current folder. `build.bat` handles that, but if you call `tasm` yourself, run it from inside `src/`. In DOSBox, files you copied after `mount` may not show up until you press `Ctrl+F4`.
-- **`Invalid target` from TLINK**: the option is lowercase, `/t`. Check Caps Lock.
-- **`data below initial CS:IP defined`**: the program has to start at `100h`. That is why `invaders.asm` begins with an `entry_point:` label on the first `jmp`, and ends with `end entry_point` instead of `end start`.
 
 ## Credits
 
-The game logic and the screen layout come from [Felix Bernhardt's asm-space-invaders](https://github.com/flxbe/asm-space-invaders) (MIT), which in turn thanks [blue-9](https://github.com/blue-9) for contributions, Peter Mikkelsen's [ASM Snake project](https://gitlab.com/pmikkelsen/asm_snake) and [OSDev.org](http://wiki.osdev.org/Main_Page).
-
+The game logic and the screen layout come from [Felix Bernhardt's asm-space-invaders](https://github.com/flxbe/asm-space-invaders) (MIT)
 What changed here:
 
 - The bootloader and the floppy image are gone. The game is a DOS `.COM` program now.
