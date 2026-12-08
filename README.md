@@ -28,8 +28,8 @@ You need three things:
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<your-username>/asm-space-invaders.git
-cd asm-space-invaders
+git clone https://github.com/<0xbelal>/x86-Invaders.git
+cd x86-Invaders
 ```
 
 Copy `TASM.EXE` and `TLINK.EXE` into the `tools/` folder.
@@ -39,13 +39,13 @@ Copy `TASM.EXE` and `TLINK.EXE` into the `tools/` folder.
 Open DOSBox and mount the project folder as a drive:
 
 ```
-mount c /path/to/asm-space-invaders
+mount c /path/to/x86-Invaders
 c:
 build
 build\invaders
 ```
 
-On Windows the mount line looks like `mount c C:\Users\you\asm-space-invaders`.
+On Windows the mount line looks like `mount c C:\Users\you\x86-Invaders`.
 
 `build` runs TASM and TLINK and leaves `build\invaders.com`. If you only want to play and already have the `.com`, this skips the mount:
 
@@ -88,7 +88,7 @@ The invaders move once every 41 frames, and when the counter hits `shoot_every` 
 ## Project layout
 
 ```
-asm-space-invaders/
+x86-Invaders/
 ├── src/
 │   ├── invaders.asm   the game: menus, main loop, player, invaders, bullets
 │   ├── lib.asm        helpers: input, drawing, movement, the bullet list
