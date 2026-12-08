@@ -28,7 +28,7 @@ You need three things:
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<0xbelal>/x86-Invaders.git
+git clone https://github.com/0xbelal/x86-Invaders.git
 cd x86-Invaders
 ```
 
@@ -84,6 +84,10 @@ The levels differ in one thing: how often the invaders shoot. Speed and count ar
 | Hard | 2 | 3 moves |
 
 The invaders move once every 41 frames, and when the counter hits `shoot_every` every living invader fires at once.
+
+# project-demo
+https://github.com/user-attachments/assets/60f2cdfa-dc46-4542-8b72-a12d75638513
+
 
 ## Project layout
 
