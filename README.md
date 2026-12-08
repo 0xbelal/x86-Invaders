@@ -1,7 +1,6 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Pixel-art space invader" width="170">
+  <img src="https://raw.githubusercontent.com/0xbelal/x86-Invaders/main/assets/logo.png" width="170">
 </p>
-
 <h1 align="center">ASM Space Invaders</h1>
 
 <p align="center">
