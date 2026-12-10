@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/0xbelal/x86-Invaders/main/assets/logo.png" width="170">
 </p>
-<h1 align="center">ASM Space Invaders</h1>
+<h1 align="center">x86-Invaders</h1>
 
 <p align="center">
   Space Invaders in 8086 assembly. One DOS <code>.COM</code> file, about 1.6 KB, drawn with BIOS calls only.
